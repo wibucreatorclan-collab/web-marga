@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wibu Creator Clan - Choose Your Waifu or Husbando</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298, #0f2027);
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      margin-bottom: 10px;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 5px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1.5px;
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #b0d9ff;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, #6dd5ed, #2193b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      max-width: 900px;
+    }
+
+    .card {
+      position: relative;
+      width: 180px;
+      height: 250px;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 200, 255, 0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    footer {
+      margin-top: 60px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #99c2ff;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 140px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://files.catbox.moe/wjl0k4.jpg" alt="Wibu Clan Logo">
+    <h1>Wibu Creator Clan</h1>
+    <p class="subtitle">Choose Your Waifu or Husbando</p>
+  </header>
+
+  <!-- Section WAIFU -->
+  <h2>💖 Choose Your Waifu and Husbando</h2>
+  <div class="gallery">
+    <div class="card" onclick="chooseCharacter('https://files.catbox.moe/9t13s9.jpg', 'Waifu1.jpg', 'waifu')">
+      <img src="https://files.catbox.moe/9t13s9.jpg" alt="Waifu 1">
+    </div>
+    <div class="card" onclick="chooseCharacter('https://i.pinimg.com/736x/4f/65/0c/4f650cb3cf73d8b6e59a62a99b3c0849.jpg', 'Waifu2.jpg', 'waifu')">
+      <img src="https://files.catbox.moe/grlmzu.jpg" alt="Waifu 2">
+    </div>
+    <div class="card" onclick="chooseCharacter('https://files.catbox.moe/w7ul0h.jpg', 'Waifu3.jpg', 'waifu')">
+      <img src="https://files.catbox.moe/w7ul0h.jpg" alt="Waifu 3">
+  </div>
+</div> 
+
+  <!-- Section HUSBANDO -->
+  <div class="gallery">
+    <div class="card" onclick="chooseCharacter('https://files.catbox.moe/qcohzu.jpg', 'Husbando1.jpg', 'husbando')">
+      <img src="https://files.catbox.moe/qcohzu.jpg" alt="Husbando 1">
+    </div>
+    <div class="card" onclick="chooseCharacter('https://files.catbox.moe/hk94b4.jpg', 'Husbando2.jpg', 'husbando')">
+      <img src="https://files.catbox.moe/hk94b4.jpg" alt="Husbando 2">
+    </div>
+    <div class="card" onclick="chooseCharacter('https://files.catbox.moe/uxmyl4.jpg', 'Husbando3.jpg', 'husbando')">
+      <img src="https://files.catbox.moe/uxmyl4.jpg" alt="Husbando 3">
+    </div>
+  </div>
+
+  <!-- Suara untuk Waifu dan Husbando -->
+  <audio id="waifu-sound" src="https://files.catbox.moe/2twm7f.mp3/download/audio/2023/07/06/audio_08421a59a6.mp3?filename=cute-anime-girl-voice-146114.mp3"></audio>
+  <audio id="husbando-sound" src="https://files.catbox.moe/y9gcv7.opus3?filename=anime-boy-voice-143372.mp3"></audio>
+
+  <footer>© 2025 Wibu Creator Clan</footer>
+
+  <script>
+    function chooseCharacter(imageUrl, fileName, type) {
+      let sound;
+
+      if (type === 'waifu') {
+        sound = document.getElementById("waifu-sound");
+      } else if (type === 'husbando') {
+        sound = document.getElementById("husbando-sound");
+      }
+
+      // Putar suara
+      if (sound) {
+        sound.currentTime = 0;
+        sound.play();
+      }
+
+      // Otomatis unduh
+      const link = document.createElement("a");
+      link.href = imageUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+
+</body>
+</html>
